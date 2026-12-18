@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797633018452,
+      "tag": "0000_create_owner_business_mvp",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797633031557,
+      "tag": "0001_fix_owner_goal_and_indexes",
+      "breakpoints": true
+    }
+  ]
+}
