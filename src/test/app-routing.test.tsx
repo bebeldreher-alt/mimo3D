@@ -14,4 +14,32 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches the public storefront and private CRM routes", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/loja").at(-1)?.routeId).toBe("/loja");
+    expect(router.matchRoutes("/painel").at(-1)?.routeId).toBe("/_authenticated/painel/");
+    expect(router.matchRoutes("/painel/financas-pessoais").at(-1)?.routeId).toBe(
+      "/_authenticated/painel/$section",
+    );
+    expect(router.matchRoutes("/painel/financas/empresa").at(-1)?.routeId).toBe(
+      "/_authenticated/painel/financas/empresa",
+    );
+    expect(router.matchRoutes("/painel/financas/pessoal").at(-1)?.routeId).toBe(
+      "/_authenticated/painel/financas/pessoal",
+    );
+    expect(router.matchRoutes("/painel/simulacoes").at(-1)?.routeId).toBe(
+      "/_authenticated/painel/simulacoes",
+    );
+  });
+
+  it("matches dedicated storefront collection and contact pages", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/pet").at(-1)?.routeId).toBe("/pet");
+    expect(router.matchRoutes("/volta-as-aulas").at(-1)?.routeId).toBe("/volta-as-aulas");
+    expect(router.matchRoutes("/kits").at(-1)?.routeId).toBe("/kits");
+    expect(router.matchRoutes("/contato").at(-1)?.routeId).toBe("/contato");
+  });
 });

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">Imagem de kit em preparação</title>
+  <desc id="desc">Placeholder neutro para uma fotografia de kit.</desc>
+  <rect width="800" height="600" fill="#f4f1ea"/>
+  <rect x="80" y="90" width="640" height="420" rx="32" fill="#e7e1d6"/>
+  <circle cx="400" cy="255" r="74" fill="#d8cdbd"/>
+  <path d="M194 438 335 305l93 89 55-48 123 92H194Z" fill="#c8baa7"/>
+  <text x="400" y="485" fill="#6f665b" font-family="Arial, sans-serif" font-size="26" text-anchor="middle">Imagem em preparação</text>
+</svg>

@@ -11,11 +11,20 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
+import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as EntrarRouteImport } from './routes/entrar'
+import { Route as KitsRouteImport } from './routes/kits'
 import { Route as LojaRouteImport } from './routes/loja'
+import { Route as PetRouteImport } from './routes/pet'
+import { Route as ProdutosRouteImport } from './routes/produtos'
 import { Route as RedefinirSenhaRouteImport } from './routes/redefinir-senha'
+import { Route as VoltaAsAulasRouteImport } from './routes/volta-as-aulas'
 import { Route as AuthenticatedPainelRouteImport } from './routes/_authenticated/painel'
 import { Route as AuthenticatedPainelIndexRouteImport } from './routes/_authenticated/painel/index'
+import { Route as AuthenticatedPainelSectionRouteImport } from './routes/_authenticated/painel/$section'
+import { Route as AuthenticatedPainelSimulacoesRouteImport } from './routes/_authenticated/painel/simulacoes'
+import { Route as AuthenticatedPainelFinancasEmpresaRouteImport } from './routes/_authenticated/painel/financas/empresa'
+import { Route as AuthenticatedPainelFinancasPessoalRouteImport } from './routes/_authenticated/painel/financas/pessoal'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -26,9 +35,19 @@ const AuthenticatedRoute = AuthenticatedRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContatoRoute = ContatoRouteImport.update({
+  id: '/contato',
+  path: '/contato',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EntrarRoute = EntrarRouteImport.update({
   id: '/entrar',
   path: '/entrar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KitsRoute = KitsRouteImport.update({
+  id: '/kits',
+  path: '/kits',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LojaRoute = LojaRouteImport.update({
@@ -36,9 +55,24 @@ const LojaRoute = LojaRouteImport.update({
   path: '/loja',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PetRoute = PetRouteImport.update({
+  id: '/pet',
+  path: '/pet',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProdutosRoute = ProdutosRouteImport.update({
+  id: '/produtos',
+  path: '/produtos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RedefinirSenhaRoute = RedefinirSenhaRouteImport.update({
   id: '/redefinir-senha',
   path: '/redefinir-senha',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VoltaAsAulasRoute = VoltaAsAulasRouteImport.update({
+  id: '/volta-as-aulas',
+  path: '/volta-as-aulas',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedPainelRoute = AuthenticatedPainelRouteImport.update({
@@ -52,55 +86,148 @@ const AuthenticatedPainelIndexRoute =
     path: '/',
     getParentRoute: () => AuthenticatedPainelRoute,
   } as any)
+const AuthenticatedPainelSectionRoute =
+  AuthenticatedPainelSectionRouteImport.update({
+    id: '/$section',
+    path: '/$section',
+    getParentRoute: () => AuthenticatedPainelRoute,
+  } as any)
+const AuthenticatedPainelSimulacoesRoute =
+  AuthenticatedPainelSimulacoesRouteImport.update({
+    id: '/simulacoes',
+    path: '/simulacoes',
+    getParentRoute: () => AuthenticatedPainelRoute,
+  } as any)
+const AuthenticatedPainelFinancasEmpresaRoute =
+  AuthenticatedPainelFinancasEmpresaRouteImport.update({
+    id: '/financas/empresa',
+    path: '/financas/empresa',
+    getParentRoute: () => AuthenticatedPainelRoute,
+  } as any)
+const AuthenticatedPainelFinancasPessoalRoute =
+  AuthenticatedPainelFinancasPessoalRouteImport.update({
+    id: '/financas/pessoal',
+    path: '/financas/pessoal',
+    getParentRoute: () => AuthenticatedPainelRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/contato': typeof ContatoRoute
   '/entrar': typeof EntrarRoute
+  '/kits': typeof KitsRoute
   '/loja': typeof LojaRoute
+  '/pet': typeof PetRoute
+  '/produtos': typeof ProdutosRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
+  '/volta-as-aulas': typeof VoltaAsAulasRoute
   '/painel': typeof AuthenticatedPainelRouteWithChildren
+  '/painel/$section': typeof AuthenticatedPainelSectionRoute
+  '/painel/simulacoes': typeof AuthenticatedPainelSimulacoesRoute
   '/painel/': typeof AuthenticatedPainelIndexRoute
+  '/painel/financas/empresa': typeof AuthenticatedPainelFinancasEmpresaRoute
+  '/painel/financas/pessoal': typeof AuthenticatedPainelFinancasPessoalRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/contato': typeof ContatoRoute
   '/entrar': typeof EntrarRoute
+  '/kits': typeof KitsRoute
   '/loja': typeof LojaRoute
+  '/pet': typeof PetRoute
+  '/produtos': typeof ProdutosRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
+  '/volta-as-aulas': typeof VoltaAsAulasRoute
+  '/painel/$section': typeof AuthenticatedPainelSectionRoute
+  '/painel/simulacoes': typeof AuthenticatedPainelSimulacoesRoute
   '/painel': typeof AuthenticatedPainelIndexRoute
+  '/painel/financas/empresa': typeof AuthenticatedPainelFinancasEmpresaRoute
+  '/painel/financas/pessoal': typeof AuthenticatedPainelFinancasPessoalRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteWithChildren
+  '/contato': typeof ContatoRoute
   '/entrar': typeof EntrarRoute
+  '/kits': typeof KitsRoute
   '/loja': typeof LojaRoute
+  '/pet': typeof PetRoute
+  '/produtos': typeof ProdutosRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
+  '/volta-as-aulas': typeof VoltaAsAulasRoute
   '/_authenticated/painel': typeof AuthenticatedPainelRouteWithChildren
+  '/_authenticated/painel/$section': typeof AuthenticatedPainelSectionRoute
+  '/_authenticated/painel/simulacoes': typeof AuthenticatedPainelSimulacoesRoute
   '/_authenticated/painel/': typeof AuthenticatedPainelIndexRoute
+  '/_authenticated/painel/financas/empresa': typeof AuthenticatedPainelFinancasEmpresaRoute
+  '/_authenticated/painel/financas/pessoal': typeof AuthenticatedPainelFinancasPessoalRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/entrar' | '/loja' | '/redefinir-senha' | '/painel' | '/painel/'
+    | '/'
+    | '/contato'
+    | '/entrar'
+    | '/kits'
+    | '/loja'
+    | '/pet'
+    | '/produtos'
+    | '/redefinir-senha'
+    | '/volta-as-aulas'
+    | '/painel'
+    | '/painel/$section'
+    | '/painel/simulacoes'
+    | '/painel/'
+    | '/painel/financas/empresa'
+    | '/painel/financas/pessoal'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/entrar' | '/loja' | '/redefinir-senha' | '/painel'
+  to:
+    | '/'
+    | '/contato'
+    | '/entrar'
+    | '/kits'
+    | '/loja'
+    | '/pet'
+    | '/produtos'
+    | '/redefinir-senha'
+    | '/volta-as-aulas'
+    | '/painel/$section'
+    | '/painel/simulacoes'
+    | '/painel'
+    | '/painel/financas/empresa'
+    | '/painel/financas/pessoal'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/contato'
     | '/entrar'
+    | '/kits'
     | '/loja'
+    | '/pet'
+    | '/produtos'
     | '/redefinir-senha'
+    | '/volta-as-aulas'
     | '/_authenticated/painel'
+    | '/_authenticated/painel/$section'
+    | '/_authenticated/painel/simulacoes'
     | '/_authenticated/painel/'
+    | '/_authenticated/painel/financas/empresa'
+    | '/_authenticated/painel/financas/pessoal'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
+  ContatoRoute: typeof ContatoRoute
   EntrarRoute: typeof EntrarRoute
+  KitsRoute: typeof KitsRoute
   LojaRoute: typeof LojaRoute
+  PetRoute: typeof PetRoute
+  ProdutosRoute: typeof ProdutosRoute
   RedefinirSenhaRoute: typeof RedefinirSenhaRoute
+  VoltaAsAulasRoute: typeof VoltaAsAulasRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -119,11 +246,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contato': {
+      id: '/contato'
+      path: '/contato'
+      fullPath: '/contato'
+      preLoaderRoute: typeof ContatoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/entrar': {
       id: '/entrar'
       path: '/entrar'
       fullPath: '/entrar'
       preLoaderRoute: typeof EntrarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kits': {
+      id: '/kits'
+      path: '/kits'
+      fullPath: '/kits'
+      preLoaderRoute: typeof KitsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/loja': {
@@ -133,11 +274,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LojaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pet': {
+      id: '/pet'
+      path: '/pet'
+      fullPath: '/pet'
+      preLoaderRoute: typeof PetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/produtos': {
+      id: '/produtos'
+      path: '/produtos'
+      fullPath: '/produtos'
+      preLoaderRoute: typeof ProdutosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/redefinir-senha': {
       id: '/redefinir-senha'
       path: '/redefinir-senha'
       fullPath: '/redefinir-senha'
       preLoaderRoute: typeof RedefinirSenhaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/volta-as-aulas': {
+      id: '/volta-as-aulas'
+      path: '/volta-as-aulas'
+      fullPath: '/volta-as-aulas'
+      preLoaderRoute: typeof VoltaAsAulasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/painel': {
@@ -154,15 +316,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPainelIndexRouteImport
       parentRoute: typeof AuthenticatedPainelRoute
     }
+    '/_authenticated/painel/$section': {
+      id: '/_authenticated/painel/$section'
+      path: '/$section'
+      fullPath: '/painel/$section'
+      preLoaderRoute: typeof AuthenticatedPainelSectionRouteImport
+      parentRoute: typeof AuthenticatedPainelRoute
+    }
+    '/_authenticated/painel/simulacoes': {
+      id: '/_authenticated/painel/simulacoes'
+      path: '/simulacoes'
+      fullPath: '/painel/simulacoes'
+      preLoaderRoute: typeof AuthenticatedPainelSimulacoesRouteImport
+      parentRoute: typeof AuthenticatedPainelRoute
+    }
+    '/_authenticated/painel/financas/empresa': {
+      id: '/_authenticated/painel/financas/empresa'
+      path: '/financas/empresa'
+      fullPath: '/painel/financas/empresa'
+      preLoaderRoute: typeof AuthenticatedPainelFinancasEmpresaRouteImport
+      parentRoute: typeof AuthenticatedPainelRoute
+    }
+    '/_authenticated/painel/financas/pessoal': {
+      id: '/_authenticated/painel/financas/pessoal'
+      path: '/financas/pessoal'
+      fullPath: '/painel/financas/pessoal'
+      preLoaderRoute: typeof AuthenticatedPainelFinancasPessoalRouteImport
+      parentRoute: typeof AuthenticatedPainelRoute
+    }
   }
 }
 
 interface AuthenticatedPainelRouteChildren {
+  AuthenticatedPainelSectionRoute: typeof AuthenticatedPainelSectionRoute
+  AuthenticatedPainelSimulacoesRoute: typeof AuthenticatedPainelSimulacoesRoute
   AuthenticatedPainelIndexRoute: typeof AuthenticatedPainelIndexRoute
+  AuthenticatedPainelFinancasEmpresaRoute: typeof AuthenticatedPainelFinancasEmpresaRoute
+  AuthenticatedPainelFinancasPessoalRoute: typeof AuthenticatedPainelFinancasPessoalRoute
 }
 
 const AuthenticatedPainelRouteChildren: AuthenticatedPainelRouteChildren = {
+  AuthenticatedPainelSectionRoute: AuthenticatedPainelSectionRoute,
+  AuthenticatedPainelSimulacoesRoute: AuthenticatedPainelSimulacoesRoute,
   AuthenticatedPainelIndexRoute: AuthenticatedPainelIndexRoute,
+  AuthenticatedPainelFinancasEmpresaRoute:
+    AuthenticatedPainelFinancasEmpresaRoute,
+  AuthenticatedPainelFinancasPessoalRoute:
+    AuthenticatedPainelFinancasPessoalRoute,
 }
 
 const AuthenticatedPainelRouteWithChildren =
@@ -183,9 +383,14 @@ const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
+  ContatoRoute: ContatoRoute,
   EntrarRoute: EntrarRoute,
+  KitsRoute: KitsRoute,
   LojaRoute: LojaRoute,
+  PetRoute: PetRoute,
+  ProdutosRoute: ProdutosRoute,
   RedefinirSenhaRoute: RedefinirSenhaRoute,
+  VoltaAsAulasRoute: VoltaAsAulasRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

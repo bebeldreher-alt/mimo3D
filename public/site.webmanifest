@@ -1,0 +1,17 @@
+{
+  "name": "mimo3D",
+  "short_name": "mimo3D",
+  "description": "Gestão e prévia de produtos personalizados impressos em 3D.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F5EF",
+  "theme_color": "#3F7468",
+  "icons": [
+    {
+      "src": "/Logo%20mimo/logo-mimo3d.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

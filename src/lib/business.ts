@@ -1,8 +1,17 @@
 import type { Database } from "@/integrations/supabase/types";
 
-export type Product = Database["public"]["Tables"]["products"]["Row"];
+export type Product = Database["public"]["Tables"]["products"]["Row"] & {
+  estimated_cost_min?: number | null;
+  estimated_cost_max?: number | null;
+  cost_estimate?: boolean;
+  packaging_notes?: string | null;
+  shipping_notes?: string | null;
+};
 export type CatalogTemplate = Database["public"]["Tables"]["catalog_templates"]["Row"];
-export type FinancialEntry = Database["public"]["Tables"]["financial_entries"]["Row"];
+export type FinancialEntry = Database["public"]["Tables"]["financial_entries"]["Row"] & {
+  recurrence?: "none" | "monthly";
+  source_key?: string | null;
+};
 export type InventoryItem = Database["public"]["Tables"]["inventory_items"]["Row"];
 export type InventoryMovement = Database["public"]["Tables"]["inventory_movements"]["Row"];
 export type Client = Database["public"]["Tables"]["clients"]["Row"];
@@ -13,6 +22,26 @@ export type Profile = Database["public"]["Tables"]["profiles"]["Row"];
 export type AppSettings = Database["public"]["Tables"]["app_settings"]["Row"];
 export type StorefrontContent = Database["public"]["Tables"]["storefront_content"]["Row"];
 export type OrderRequest = Database["public"]["Tables"]["order_requests"]["Row"];
+
+export type AssetPayment = {
+  id: string;
+  payment_date: string;
+  amount: number;
+  note: string | null;
+};
+
+export type AssetPlan = {
+  id: string;
+  name: string;
+  kind: "printer" | "asset" | "goal";
+  total_amount: number;
+  installment_count?: number;
+  installment_amount?: number;
+  paid_installments?: number;
+  payments: AssetPayment[];
+  created_at: string;
+  updated_at: string;
+};
 
 export type PanelData = {
   profile: Profile | null;
@@ -28,6 +57,7 @@ export type PanelData = {
   orderItems: OrderItem[];
   goals: Goal[];
   requests: OrderRequest[];
+  assetPlans?: AssetPlan[];
 };
 
 export const statusLabels: Record<string, string> = {
@@ -70,7 +100,10 @@ export function formatDate(value: string | null | undefined) {
   return new Intl.DateTimeFormat("pt-BR").format(date);
 }
 
-export function calculateBalance(openingBalance: number, entries: Pick<FinancialEntry, "entry_type" | "amount">[]) {
+export function calculateBalance(
+  openingBalance: number,
+  entries: Pick<FinancialEntry, "entry_type" | "amount">[],
+) {
   return entries.reduce((balance, entry) => {
     if (entry.entry_type === "income") return balance + entry.amount;
     if (entry.entry_type === "expense") return balance - entry.amount;
@@ -78,12 +111,24 @@ export function calculateBalance(openingBalance: number, entries: Pick<Financial
   }, openingBalance);
 }
 
-export function sumEntries(entries: Pick<FinancialEntry, "entry_type" | "amount">[], type: "income" | "expense") {
-  return entries.filter((entry) => entry.entry_type === type).reduce((total, entry) => total + entry.amount, 0);
+export function sumEntries(
+  entries: Pick<FinancialEntry, "entry_type" | "amount">[],
+  type: "income" | "expense",
+) {
+  return entries
+    .filter((entry) => entry.entry_type === type)
+    .reduce((total, entry) => total + entry.amount, 0);
 }
 
-export function estimatedProductCost(product: Pick<Product, "material_cost" | "finishing_cost" | "packaging_cost" | "other_cost">) {
-  const values = [product.material_cost, product.finishing_cost, product.packaging_cost, product.other_cost];
+export function estimatedProductCost(
+  product: Pick<Product, "material_cost" | "finishing_cost" | "packaging_cost" | "other_cost">,
+) {
+  const values = [
+    product.material_cost,
+    product.finishing_cost,
+    product.packaging_cost,
+    product.other_cost,
+  ];
   if (values.some((value) => value === null || value === undefined)) return null;
   return values.reduce<number>((total, value) => total + (value ?? 0), 0);
 }
@@ -93,7 +138,12 @@ export function goalProgress(goal: Pick<Goal, "confirmed" | "current_amount" | "
   return Math.min(100, Math.max(0, (goal.current_amount / goal.target_amount) * 100));
 }
 
-export function contributionPerOrder(total: number | null, costs: number | null, feePercentage: number | null, feeAmount: number | null) {
+export function contributionPerOrder(
+  total: number | null,
+  costs: number | null,
+  feePercentage: number | null,
+  feeAmount: number | null,
+) {
   if (total === null || costs === null) return null;
   const percentageFee = feePercentage === null ? null : total * (feePercentage / 100);
   if (feePercentage !== null && feeAmount !== null) return null;
@@ -102,13 +152,17 @@ export function contributionPerOrder(total: number | null, costs: number | null,
 }
 
 export function templateContent(template: CatalogTemplate) {
-  return (template.content && typeof template.content === "object" && !Array.isArray(template.content)
-    ? template.content
-    : {}) as Record<string, unknown>;
+  return (
+    template.content && typeof template.content === "object" && !Array.isArray(template.content)
+      ? template.content
+      : {}
+  ) as Record<string, unknown>;
 }
 
 export function stringList(value: unknown) {
-  return Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : [];
+  return Array.isArray(value)
+    ? value.filter((item): item is string => typeof item === "string")
+    : [];
 }
 
 export function productImageKey(product: Product | CatalogTemplate) {
@@ -117,7 +171,11 @@ export function productImageKey(product: Product | CatalogTemplate) {
     return typeof key === "string" ? key : "hero";
   }
   const content = product.kit_contents;
-  return product.collection === "PETS" ? (product.kind === "kit" || (Array.isArray(content) && content.length > 0) ? "kit_pet" : "hero") : "escolar";
+  return product.collection === "PETS"
+    ? product.kind === "kit" || (Array.isArray(content) && content.length > 0)
+      ? "kit_pet"
+      : "hero"
+    : "escolar";
 }
 
 export function toLocalDateInput(date = new Date()) {
